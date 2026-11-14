@@ -860,17 +860,11 @@ export default function Qaza() {
               Recover your Qaza with clarity, structure, and consistency.
             </p>
 
-            <div className="relative group inline-flex items-center justify-center pt-2">
-              <div 
-                className={`absolute inset-0 bg-[#16A34A] rounded-full blur-md transition-all duration-300 pointer-events-none mt-2 ${
-                  isClicked ? "opacity-100 scale-110" : "opacity-0 group-hover:opacity-60"
-                }`} 
-              />
-              
+            <div className="relative inline-flex items-center justify-center pt-2">
               <button
                 onClick={handleOpenFormNewTab}
                 data-state={isClicked ? "clicked" : undefined}
-                className="glow-btn relative overflow-hidden bg-green-950 text-white font-['Manrope'] font-medium text-[clamp(0.875rem,1.5vw,1rem)] py-3.5 px-6 md:px-8 rounded-full border border-[#16A34A]/30 shadow-[0_0_15px_rgba(21,128,61,0.4)] hover:shadow-[0_0_25px_rgba(21,128,61,0.7)] data-[state=clicked]:shadow-[0_0_40px_rgba(21,128,61,0.9)] hover:bg-[#15803D] transition-all duration-300 cursor-pointer z-10 before:absolute before:inset-0 before:rounded-[inherit] before:bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.7)_50%,transparent_75%,transparent_100%)] before:bg-[length:250%_250%,100%_100%] before:bg-[position:200%_0,0_0] before:bg-no-repeat before:transition-[background-position_0s_ease] before:duration-1000 hover:before:bg-[position:-100%_0,0_0] before:pointer-events-none"
+                className="relative overflow-hidden bg-green-950 text-white font-['Manrope'] font-medium text-[clamp(0.875rem,1.5vw,1rem)] py-3.5 px-6 md:px-8 rounded-full border border-[#16A34A]/30 shadow-md hover:bg-[#15803D] transition-all duration-300 cursor-pointer z-10 before:absolute before:inset-0 before:rounded-[inherit] before:bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.7)_50%,transparent_75%,transparent_100%)] before:bg-[length:250%_250%,100%_100%] before:bg-[position:200%_0,0_0] before:bg-no-repeat before:transition-[background-position_0s_ease] before:duration-1000 hover:before:bg-[position:-100%_0,0_0] before:pointer-events-none"
               >
                 <span className="relative z-10 flex items-center justify-center gap-1.5">
                   Estimate Your Qaza
