@@ -739,29 +739,74 @@ const verses = [
 // ==========================================
 const faqs = [
   {
+    question: "I haven't prayed in years. Where do I even start?",
+    answer:
+      "Start with today, not the past. Pray today's five prayers first. Then use the Qaza calculator to get a gentle estimate of what you've missed, and clear it one small step a day. You don't have to fix everything on day one.",
+  },
+  {
     question: "Is Tawfiq completely free to use?",
     answer:
-      "Yes. Tawfiq is 100% free forever. There are no paywalls, no premium subscriptions, and absolutely no advertisements. It was built with sincerity for the Ummah.",
+      "Yes. Tawfiq is 100% free forever. There are no paywalls, no premium plans, and no advertisements. It was built with sincerity for the Ummah.",
   },
   {
     question: "How does the Qaza calculator estimate my missed prayers?",
     answer:
-      "The calculator uses your current age, your estimated age of puberty, and your past prayer habits to create a mathematical baseline. It offers different scholarly calculation modes (Conservative to Maximum) so you can choose the approach you are most comfortable with.",
+      "It uses your current age, your estimated age of puberty, and how often you used to pray, to build a mathematical baseline. You can choose a calculation mode from Conservative to Maximum, whichever you are most comfortable with.",
   },
   {
-    question: "Can I track my regular daily prayers (Fard) along with my Qaza?",
+    question: "I don't remember how many prayers I've missed. Can I still use the calculator?",
     answer:
-      "Yes! While Tawfiq specializes in helping you recover missed prayers, it is ultimately designed to help you build lasting consistency. You can track your daily obligatory (Fard) prayers right alongside your Qaza makeup sessions.",
+      "Yes, that is exactly what it is for. You don't need an exact number. Give your best guess at your age of puberty and how often you prayed, and the calculator builds an estimate for you. It is a starting point to work from, not a final judgment.",
   },
   {
-    question: "What happens if I fall behind on my daily Qaza goal?",
+    question: "Do I have to finish all my Qaza before my daily prayers count?",
     answer:
-      "Nothing happens! Tawfiq does not use guilt-based streaks or penalize you for missing a day. If you fall behind, your completion horizon simply adjusts. You can always catch up the next day without feeling pressured or discouraged.",
+      "No. Your five daily prayers always come first. Never skip today to catch up on yesterday. Qaza is cleared gradually, alongside your daily prayers, one day at a time.",
+  },
+  {
+    question: "What can I track, Fard, Sunnah and Qaza?",
+    answer:
+      "All three, in one place. Track your five daily Fard prayers, your daily Sunnah prayers, and your Qaza makeup sessions together, so your daily habit and your missed prayer debt stay in view side by side.",
   },
   {
     question: "I feel overwhelmed by my total Qaza number. What should I do?",
     answer:
-      "It is completely normal to feel overwhelmed, but remember that your sincere intention (Niyyah) to make them up is what matters most to Allah. We recommend setting a very small, manageable daily pace—even just one Qaza prayer a day. Focus on the daily habit, not the total number.",
+      "It is completely normal to feel that way. Remember that your sincere intention (Niyyah) to make them up is what matters most to Allah. Set a very small, manageable daily pace, even just one Qaza prayer a day, and focus on the daily habit, not the total number.",
+  },
+  {
+    question: "What happens if I fall behind on my daily Qaza goal?",
+    answer:
+      "Nothing happens. Tawfiq doesn't use guilt-based streaks and never penalizes you for missing a day. Your completion date simply adjusts, and you can catch up the next day without feeling pressured or discouraged.",
+  },
+  {
+    question: "I started strong and then stopped for a week. Should I just give up?",
+    answer:
+      "No. A missed week doesn't erase the days you did pray. Just open the app and start with today. The tracker doesn't punish gaps. It simply waits for you.",
+  },
+  {
+    question: "I'm in a new place and I don't know which way to face. How do I find the Qibla?",
+    answer:
+      "Open the Qibla Finder and allow location access. It points you toward the Kaaba from wherever you are. Hold your phone flat and away from metal objects for the most accurate reading.",
+  },
+  {
+    question: "I want to read Quran daily but I never stick to it. Can Tawfiq help?",
+    answer:
+      "Yes. Track your reading progress a little at a time, just like your prayers. Even a few verses a day counts, and watching the progress build is what keeps you going.",
+  },
+  {
+    question: "I keep losing count during dhikr. Is there a counter for that?",
+    answer:
+      "Yes. Tawfiq has built-in dhikr counters, so you can focus on the remembrance itself instead of keeping count in your head.",
+  },
+  {
+    question: "I have a question about prayer but I'm embarrassed to ask anyone. Can I ask Tawfiq AI?",
+    answer:
+      "Yes, that is what it is for. Ask anything about worship, fiqh or the Quran, and you'll get an answer with scholarly context across different Madhhabs. Your questions stay private, and conversations are never used to train outside models.",
+  },
+  {
+    question: "Is my prayer data private?",
+    answer:
+      "Yes. Your prayer records, Qaza counts, Quran progress and dhikr counts are stored securely and only you can see them. We never share your spiritual data with third parties, and you can export or delete your data at any time.",
   },
 ];
   
