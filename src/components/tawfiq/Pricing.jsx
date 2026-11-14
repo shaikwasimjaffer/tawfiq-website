@@ -130,7 +130,7 @@ export default function Pricing() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="relative bg-[#064E3B] text-white rounded-2xl sm:rounded-[1.75rem] p-7 sm:p-9 pt-9 sm:pt-11 pb-9 sm:pb-11 ring-4 ring-[#A7F3D0] shadow-lg shadow-green-950/10 flex flex-col text-left h-full"
+                className="relative bg-[#064E3B] text-white rounded-2xl sm:rounded-[1.75rem] p-7 sm:p-9 pt-9 sm:pt-11 pb-9 sm:pb-11 ring-[2.5px] ring-green-950 shadow-lg shadow-green-950/10 flex flex-col text-left h-full"
               >
                 {/* Prominent Price Row: ₹0 / month */}
                 <div className="mt-1 mb-2.5">
