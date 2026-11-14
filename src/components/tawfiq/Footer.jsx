@@ -2,22 +2,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
-const BismillahButton = ({
-  onClick,
-  className = "",
-}) => (
-  <button
-    onClick={onClick}
-    type="button"
-    aria-label="Begin journey with Tawfiq"
-    className={`group inline-flex items-center gap-3 cursor-pointer outline-none bg-green-950 hover:bg-[#16A34A] text-white px-7 py-3.5 rounded-full text-xs font-['Geist',sans-serif] tracking-[0.2em] uppercase font-semibold transition-all duration-300 shadow-md ${className}`}
-  >
-    <span>Begin With Bismillah</span>
-    <span className="transform group-hover:translate-x-1 transition-transform">→</span>
-  </button>
-);
-
-export default function Footer({ onOpenScanner, showContact, setShowContact }) {
+export default function Footer({ showContact, setShowContact }) {
   const footerCategories = [
     {
       title: "GET STARTED",
@@ -25,28 +10,21 @@ export default function Footer({ onOpenScanner, showContact, setShowContact }) {
         { name: "Tawfiq Home", path: "/" },
         { name: "Prayer Tracker", path: "/#qaza" },
         { name: "Qaza Manager", path: "/#qaza-calculator" },
-        { name: "Qibla", path: "/#academy-qibla" },
         { name: "Download App", path: "https://originaltawfiq.vercel.app" },
       ],
     },
     {
       title: "WORSHIP",
       links: [
-        { name: "Salah", path: "/#academy-salah" },
         { name: "Qaza", path: "/#qaza" },
-        { name: "Dhikr", path: "/#academy-dhikr" },
         { name: "Qur'an", path: "/#quran" },
-        { name: "Duas", path: "/#academy-dhikr" },
       ],
     },
     {
       title: "LEARN",
       links: [
         { name: "Tafsir", path: "/#quran-tafsir" },
-        { name: "Hadith", path: "/#academy-hadith" },
         { name: "Tajweed", path: "/#quran-tajweed" },
-        { name: "Islamic History", path: "/#academy" },
-        { name: "99 Names of Allah", path: "/#academy-names-of-allah" },
       ],
     },
     {
@@ -202,15 +180,6 @@ export default function Footer({ onOpenScanner, showContact, setShowContact }) {
             </motion.div>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, delay: 0.35 }}
-            className="mt-12"
-          >
-            <BismillahButton onClick={onOpenScanner} />
-          </motion.div>
         </div>
       </div>
     </footer>
