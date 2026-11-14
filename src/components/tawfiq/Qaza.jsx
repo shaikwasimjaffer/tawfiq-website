@@ -838,16 +838,16 @@ export default function Qaza() {
   // ==========================================
   return (
     <section id="qaza" className="relative bg-[#F0FDF4] py-24 md:py-32 overflow-hidden selection:bg-[#16A34A] selection:text-white">
-      <div className="max-w-5xl mx-auto px-6 md:px-10 pb-12 md:pb-16 text-center">
-        <div className="max-w-4xl mx-auto">
+      <div className="max-w-6xl mx-auto px-6 md:px-10 pb-12 md:pb-16 text-center">
+        <div className="max-w-5xl mx-auto">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
-            className="font-['Newsreader',serif] font-light text-3xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-[-0.02em] text-green-950 mb-6 whitespace-normal md:whitespace-nowrap"
+            className="text-3xl leading-[1.2] sm:text-6xl md:text-7xl font-['Newsreader',serif] font-light text-green-950 sm:leading-[1.15] tracking-tight mb-6 whitespace-normal md:whitespace-nowrap"
           >
             Missed prayers don't have to stay{" "}
-            <span className="italic font-normal text-[#16A34A]">unfinished.</span>
+            <span className="italic font-light text-[#16A34A]">unfinished.</span>
           </motion.h2>
 
           <motion.div
