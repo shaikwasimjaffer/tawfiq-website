@@ -486,9 +486,6 @@ export default function Hero() {
               <p className="mt-3 sm:mt-6 inline-block font-['Newsreader',serif] font-light italic text-3xl sm:text-4xl md:text-5xl text-[#16A34A] tracking-wide transition-all duration-300">
                 In the name of Allah, the Most Gracious, the Most Merciful.
               </p>
-              <span className="mt-6 sm:mt-8 block font-['Geist',sans-serif] text-[10px] sm:text-[12px] uppercase tracking-[0.35em] text-green-800 font-medium">
-                Every meaningful journey begins here.
-              </span>
             </motion.div>
           </motion.div>
         </motion.div>
