@@ -1,32 +1,126 @@
 import React, { useRef, useMemo } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
-// Helper function to determine the dynamic greeting based on context
+// Helper function to safely get the current Hijri date (Day, Month, Year)
+function getHijriDate(date = new Date()) {
+  try {
+    const formatter = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {
+      day: "numeric",
+      month: "numeric",
+      year: "numeric",
+    });
+    const parts = formatter.formatToParts(date);
+    const day = parseInt(parts.find((p) => p.type === "day")?.value || "1", 10);
+    const month = parseInt(parts.find((p) => p.type === "month")?.value || "1", 10);
+    const year = parseInt(parts.find((p) => p.type === "year")?.value || "1448", 10);
+    return { day, month, year };
+  } catch {
+    return null;
+  }
+}
+
+// Helper function to determine the dynamic greeting based on Islamic calendar & time
 function getDynamicGreeting() {
   const now = new Date();
   const hours = now.getHours();
-  const dayOfWeek = now.getDay(); // 5 is Friday
+  const minutes = now.getMinutes();
+  const timeInHours = hours + minutes / 60;
+  const dayOfWeek = now.getDay(); // 5 = Friday
 
-  // Example Check for Friday (Day 5)
+  const hijri = getHijriDate(now);
+
+  // 1. Hijri Special Days
+  if (hijri) {
+    const { day, month } = hijri;
+
+    // Eid al-Fitr (1st, 2nd, 3rd of Shawwal - Month 10)
+    if (month === 10 && (day === 1 || day === 2 || day === 3)) {
+      return {
+        arabic: "عِيدٌ مُبَارَك",
+        english: "Eid Mubarak — May Allah accept from us and from you.",
+        tag: "Eid al-Fitr",
+      };
+    }
+
+    // Day of Arafah (9th of Dhul-Hijjah - Month 12)
+    if (month === 12 && day === 9) {
+      return {
+        arabic: "يَوْمُ عَرَفَة",
+        english: "Day of Arafah — The best supplication is on the Day of Arafah.",
+        tag: "Day of Arafah",
+      };
+    }
+
+    // Eid al-Adha (10th - 13th of Dhul-Hijjah - Month 12)
+    if (month === 12 && day >= 10 && day <= 13) {
+      return {
+        arabic: "عِيدُ الأَضْحَى المُبَارَك",
+        english: "Eid al-Adha Mubarak — Days of remembrance, gratitude, and sacrifice.",
+        tag: "Eid al-Adha",
+      };
+    }
+
+    // The 10 Days of Dhul-Hijjah (1st - 8th of Dhul-Hijjah - Month 12)
+    if (month === 12 && day >= 1 && day <= 8) {
+      return {
+        arabic: "عَشْرُ ذِي الحِجَّة",
+        english: "The blessed 10 days of Dhul-Hijjah — The most beloved days of deeds to Allah.",
+        tag: "The 10 Days of Dhul-Hijjah",
+      };
+    }
+
+    // Ramadan (Month 9)
+    if (month === 9) {
+      return {
+        arabic: "رَمَضَانُ مُبَارَك",
+        english: "Ramadan Mubarak — The month of the Qur'an, mercy, and forgiveness.",
+        tag: "Ramadan Mubarak",
+      };
+    }
+  }
+
+  // 2. Last Third of the Night (Tahajjud / Pre-Fajr ~ 2:30 AM – 5:15 AM)
+  if (timeInHours >= 2.5 && timeInHours < 5.25) {
+    return {
+      arabic: "وَالمُسْتَغْفِرِينَ بِالأَسْحَارِ",
+      english: "“And those who seek forgiveness before dawn.” (Surah Ali 'Imran 3:17)",
+      tag: "Tahajjud & Suhur",
+    };
+  }
+
+  // 3. Friday (Jumu'ah)
   if (dayOfWeek === 5) {
     return {
       arabic: "جُمُعَة مُبَارَكَة",
-      english: "Blessed Friday.",
+      english: "Blessed Friday — Don't forget to recite Surah Al-Kahf & send Salawat on the Prophet ﷺ.",
+      tag: "Jumu'ah Mubarak",
     };
   }
 
-  // Morning vs Evening check (Morning: 4 AM - 4 PM, Evening: 4 PM - 4 AM)
-  if (hours >= 4 && hours < 16) {
+  // 4. After Fajr / Early Morning (Sunrise ~ 9:00 AM)
+  if (timeInHours >= 5.25 && timeInHours < 9.0) {
+    return {
+      arabic: "أَصْبَحْنَا وَأَصْبَحَ المُلْكُ لِلَّهِ",
+      english: "“We have entered a new morning, and all sovereignty belongs to Allah.”",
+      tag: "Morning Adhkar",
+    };
+  }
+
+  // 5. Day / Afternoon (9:00 AM - 4:00 PM)
+  if (hours >= 9 && hours < 16) {
     return {
       arabic: "السَّلَامُ عَلَيْكُمْ",
       english: "Peace be upon you.",
-    };
-  } else {
-    return {
-      arabic: "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ",
-      english: "May peace and the mercy of Allah be upon you.",
+      tag: null,
     };
   }
+
+  // 6. Evening / Night (4:00 PM - 2:30 AM)
+  return {
+    arabic: "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ",
+    english: "May peace and the mercy of Allah be upon you.",
+    tag: null,
+  };
 }
 
 export default function Hero() {
@@ -338,8 +432,8 @@ export default function Hero() {
             whileHover={{ scale: 1.02 }}
             initial={{ scale: 0.98 }}
             animate={{ scale: 1.0 }}
-                  transition={{ duration: 0.4, ease: "easeOut" }}
-                  className="cursor-pointer inline-block pointer-events-auto px-4 py-2"
+            transition={{ duration: 0.4, ease: "easeOut" }}
+            className="cursor-pointer inline-flex flex-col items-center pointer-events-auto px-4 py-2 max-w-4xl"
           >
             {/* Dynamic Arabic text */}
             <p
@@ -349,8 +443,8 @@ export default function Hero() {
               {greeting.arabic}
             </p>
 
-            {/* Dynamic English translation */}
-            <p className="mt-4 sm:mt-6 font-['Newsreader',serif] font-light italic text-xl sm:text-3xl md:text-4xl text-green-800/80 tracking-wider transition-all duration-300">
+            {/* Dynamic English translation / reflection */}
+            <p className="mt-4 sm:mt-6 font-['Newsreader',serif] font-light italic text-xl sm:text-3xl md:text-4xl text-green-800/80 tracking-wide transition-all duration-300 max-w-3xl leading-relaxed">
               {greeting.english}
             </p>
           </motion.div>

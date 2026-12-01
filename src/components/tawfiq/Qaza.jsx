@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import { motion, AnimatePresence, animate } from "framer-motion";
-import { Sparkles } from "lucide-react";
 
 // Premium Number Animation Hook
 function AnimatedNumber({ value }) {
@@ -844,10 +843,10 @@ export default function Qaza() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
-            className="text-3xl leading-[1.2] sm:text-6xl md:text-7xl font-['Newsreader',serif] font-light text-green-950 sm:leading-[1.15] tracking-tight mb-6 whitespace-normal md:whitespace-nowrap"
+            className="text-3xl leading-[1.2] sm:text-6xl md:text-7xl font-['Newsreader',serif] font-light text-green-950 sm:leading-[1.15] tracking-tight mb-6"
           >
-            Missed prayers don't have to stay{" "}
-            <span className="italic font-light text-[#16A34A]">unfinished.</span>
+            It's never too late to start making up your{" "}
+            <span className="italic font-light text-[#16A34A]">missed prayers.</span>
           </motion.h2>
 
           <motion.div
@@ -866,9 +865,8 @@ export default function Qaza() {
                 data-state={isClicked ? "clicked" : undefined}
                 className="relative overflow-hidden bg-green-950 text-white font-['Manrope'] font-medium text-[clamp(0.875rem,1.5vw,1rem)] py-3.5 px-6 md:px-8 rounded-full border border-[#16A34A]/30 shadow-md hover:bg-[#15803D] transition-all duration-300 cursor-pointer z-10 before:absolute before:inset-0 before:rounded-[inherit] before:bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.7)_50%,transparent_75%,transparent_100%)] before:bg-[length:250%_250%,100%_100%] before:bg-[position:200%_0,0_0] before:bg-no-repeat before:transition-[background-position_0s_ease] before:duration-1000 hover:before:bg-[position:-100%_0,0_0] before:pointer-events-none"
               >
-                <span className="relative z-10 flex items-center justify-center gap-1.5">
+                <span className="relative z-10 flex items-center justify-center">
                   Estimate Your Qaza
-                  <Sparkles size={16} className="ml-1 opacity-90" />
                 </span>
               </button>
             </div>

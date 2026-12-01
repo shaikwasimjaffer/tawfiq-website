@@ -823,7 +823,7 @@ function FAQSection() {
   return (
     <section id="faq" className="w-full bg-[#F0FDF4] py-24 px-4 sm:px-6 lg:px-8 font-['Geist',sans-serif]">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-4 lg:sticky lg:top-28 self-start">
           <div className="relative inline-block">
             <h2 className="font-['Newsreader',serif] font-light text-6xl md:text-7xl text-green-950 tracking-tight">
               FAQ

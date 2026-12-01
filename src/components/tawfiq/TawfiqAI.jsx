@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
+import { User } from "lucide-react";
 
 // --- MOCK DATA: GOLDEN PATH DEMO ---
 const answers = {
@@ -214,7 +215,9 @@ export default function LandingPageDemo() {
                 exit={{ opacity: 0, scale: 0.95 }}
                 className="w-full bg-white px-5 py-3.5 sm:px-6 sm:py-4 rounded-2xl border border-green-200 shadow-sm text-green-950 text-sm sm:text-base flex items-center font-['Geist',sans-serif]"
               >
-                <div className="opacity-40 text-sm sm:text-base shrink-0 mr-3 sm:mr-4">👤</div>
+                <div className="w-8 h-8 rounded-full bg-green-100/70 border border-green-200/60 flex items-center justify-center shrink-0 mr-3 sm:mr-4 text-green-800">
+                  <User size={15} strokeWidth={2.2} />
+                </div>
                 <div className="flex-1 flex font-medium tracking-wide">
                   {typedText}
                   <motion.span
@@ -229,14 +232,13 @@ export default function LandingPageDemo() {
                 key="bubble"
                 initial={{ opacity: 0, y: 20, scale: 0.95 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                className="bg-[#064E3B] text-emerald-50 px-5 py-3.5 sm:px-6 sm:py-4 rounded-2xl shadow-[0_8px_24px_-6px_rgba(6,78,59,0.4)] border border-[#065F46] max-w-[95%] sm:max-w-[85%] flex gap-3 sm:gap-4 items-start font-['Geist',sans-serif]"
+                className="bg-[#064E3B] text-emerald-50 px-5 py-3.5 sm:px-6 sm:py-4 rounded-2xl shadow-[0_8px_24px_-6px_rgba(6,78,59,0.4)] border border-[#065F46] max-w-[95%] sm:max-w-[85%] flex gap-3 sm:gap-4 items-center font-['Geist',sans-serif]"
               >
-                <div className="mt-0.5 opacity-80 text-sm sm:text-base shrink-0">👤</div>
-                <div className="flex flex-col w-full">
-                  <div className="pb-2.5 text-sm sm:text-base font-medium tracking-wide">
-                    {fullQuestion}
-                  </div>
-                  <div className="w-full h-px bg-gradient-to-r from-emerald-500/50 to-transparent" />
+                <div className="w-8 h-8 rounded-full bg-emerald-800/80 border border-emerald-600/40 flex items-center justify-center shrink-0 text-emerald-200">
+                  <User size={15} strokeWidth={2.2} />
+                </div>
+                <div className="text-sm sm:text-base font-medium tracking-wide">
+                  {fullQuestion}
                 </div>
               </motion.div>
             )}

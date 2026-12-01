@@ -4,6 +4,7 @@ import { Check, Droplet } from "lucide-react";
 
 // Note: Ensure this path matches the location of your QR image
 import qrImage from "../../assets/qr code.png";
+import AndroidIcon from "@/components/AndroidIcon";
 
 export default function Transformation({
   showScanner: externalShowScanner,
@@ -438,7 +439,7 @@ export default function Transformation({
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.6, duration: 0.6 }}
-                className="relative bg-[#16A34A] p-10 sm:p-12 rounded-[2rem] sm:rounded-[2.5rem] shadow-xl mb-8 flex flex-col items-center justify-center overflow-hidden"
+                className="relative bg-[#16A34A] p-10 sm:p-12 rounded-[2rem] sm:rounded-[2.5rem] shadow-xl mb-3 sm:mb-4 flex flex-col items-center justify-center overflow-hidden"
               >
                 {/* Top Text */}
                 <div className="absolute top-0 left-0 w-full h-10 sm:h-12 flex items-center justify-center">
@@ -475,17 +476,38 @@ export default function Transformation({
                 </a>
               </motion.div>
 
-              <motion.a
+              {/* Editorial "or" Divider */}
+              <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.7, duration: 0.5 }}
-                href="https://originaltawfiq.vercel.app"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-green-700/10 hover:bg-green-700/20 text-[#052E16] text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 hover:scale-105"
+                transition={{ delay: 0.65, duration: 0.5 }}
+                className="flex items-center justify-center gap-4 w-full max-w-[240px] my-3 sm:my-4"
               >
-                <span>Or open directly in browser</span>
-                <span className="text-[#16A34A]">→</span>
+                <span className="flex-1 h-px bg-gradient-to-r from-transparent via-green-600/30 to-green-600/60" />
+                <span className="font-['Newsreader',serif] italic font-light text-xl sm:text-2xl text-green-900/80 select-none leading-none pt-0.5">
+                  or
+                </span>
+                <span className="flex-1 h-px bg-gradient-to-l from-transparent via-green-600/30 to-green-600/60" />
+              </motion.div>
+
+              <motion.a
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.7, duration: 0.5 }}
+                href="/tawfiq.apk"
+                download="tawfiq.apk"
+                aria-label="Download the Tawfiq APK for Android"
+                className="tawfiq-pearl group inline-block no-underline"
+              >
+                <div className="wrap flex items-center justify-center px-7 py-3.5 sm:px-9 sm:py-4">
+                  <div className="content-container relative z-20 flex items-center justify-center gap-3 text-sm sm:text-base font-semibold tracking-tight whitespace-nowrap text-white font-['Geist',sans-serif]">
+                    <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm group-hover:scale-110 transition-transform duration-300">
+                      <AndroidIcon className="w-4 h-4" color="#3DDC84" />
+                    </span>
+                    <span>Download the APK</span>
+                    <span className="transform transition-transform duration-300 group-hover:translate-y-0.5 text-white/90">↓</span>
+                  </div>
+                </div>
               </motion.a>
             </div>
 

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
@@ -40,8 +40,6 @@ export default function Footer({ showContact, setShowContact }) {
       ],
     },
   ];
-
-  const [isRevealed, setIsRevealed] = useState(false);
 
   // Scroll to top function identical to the Navbar logo click
   const handleScrollToTop = () => {
@@ -119,13 +117,8 @@ export default function Footer({ showContact, setShowContact }) {
           >
           </motion.div>
 
-          {/* Animated 3D Reveal Wordmark - Now Clickable */}
-          <motion.div
-            viewport={{ once: true, amount: 0.5 }}
-            onViewportEnter={() => {
-              // Triggers the flip exactly once, 3 seconds after coming into view
-              setTimeout(() => setIsRevealed(true), 3000);
-            }}
+          {/* Wordmark - Clickable Back to Top */}
+          <div
             onClick={handleScrollToTop}
             role="button"
             tabIndex={0}
@@ -136,49 +129,14 @@ export default function Footer({ showContact, setShowContact }) {
                 handleScrollToTop();
               }
             }}
-            className="w-full relative flex flex-col items-center justify-center py-4 cursor-pointer group"
-            style={{ perspective: "2000px" }}
+            className="w-full relative flex flex-col items-center justify-center py-4 cursor-pointer"
           >
-            {/* Invisible spacer to maintain layout height while absolute elements animate */}
-            <span aria-hidden="true" className="invisible block font-serif uppercase font-normal leading-[0.8] tracking-[-0.04em] text-[21vw] select-none whitespace-nowrap">
+            <span
+              className="block font-serif uppercase font-normal leading-[0.8] tracking-[-0.04em] text-green-950 text-[21vw] select-none whitespace-nowrap"
+            >
               TAWFIQ
             </span>
-
-            <motion.div
-              animate={{
-                rotateY: isRevealed ? 180 : 0,
-                scale: isRevealed ? [1, 0.95, 1] : 1,
-              }}
-              transition={{
-                duration: 0.7,
-                ease: "easeInOut",
-              }}
-              className="absolute inset-0 w-full h-full flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.02] group-active:scale-95"
-              style={{ transformStyle: "preserve-3d" }}
-            >
-              {/* Front Face: English */}
-              <span
-                className="absolute block font-serif uppercase font-normal leading-[0.8] tracking-[-0.04em] text-green-950 text-[21vw] select-none whitespace-nowrap"
-                style={{ backfaceVisibility: "hidden" }}
-              >
-                TAWFIQ
-              </span>
-
-              {/* Back Face: Arabic */}
-              <h2
-                aria-hidden="true"
-                className="absolute font-normal leading-[0.8] text-green-950 text-[21vw] select-none whitespace-nowrap"
-                style={{
-                  backfaceVisibility: "hidden",
-                  transform: "rotateY(180deg)",
-                  fontFamily: "'Amiri', 'Noto Naskh Arabic', serif",
-                }}
-                dir="rtl"
-              >
-                توفيق
-              </h2>
-            </motion.div>
-          </motion.div>
+          </div>
 
         </div>
       </div>
