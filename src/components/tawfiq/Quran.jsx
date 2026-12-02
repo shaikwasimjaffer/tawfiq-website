@@ -559,15 +559,15 @@ export default function Quran() {
                             ? "Pause"
                             : "Listen"}
                       </p>
-                      <p className="text-[10px] font-['Geist',sans-serif] text-green-800 mt-0.5 uppercase tracking-wide">
-                        {isComplete
-                          ? "Surah Complete"
-                          : isPlaying
-                            ? `Ayah ${current}`
-                            : resumeLabel
-                              ? "Continue"
-                              : "Begin"}
-                      </p>
+                      {(isComplete || isPlaying || resumeLabel) && (
+                        <p className="text-[10px] font-['Geist',sans-serif] text-green-800 mt-0.5 uppercase tracking-wide">
+                          {isComplete
+                            ? "Surah Complete"
+                            : isPlaying
+                              ? `Ayah ${current}`
+                              : "Continue"}
+                        </p>
+                      )}
                     </div>
                   </button>
 
@@ -582,9 +582,6 @@ export default function Quran() {
                         ? "Hide Translation"
                         : "Show Translation"}
                     </button>
-                    <div className="text-[10px] sm:text-[11px] font-['Geist',sans-serif] tracking-[0.12em] uppercase px-3 py-1.5 rounded-full border border-green-300 text-green-800 font-medium">
-                      Tawfiq
-                    </div>
                   </div>
                 </div>
               </div>

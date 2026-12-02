@@ -5,26 +5,20 @@ import { Link } from "react-router-dom";
 export default function Footer({ showContact, setShowContact }) {
   const footerCategories = [
     {
-      title: "GET STARTED",
+      title: "FEATURES",
       links: [
-        { name: "Tawfiq Home", path: "/" },
-        { name: "Prayer Tracker", path: "/#qaza" },
-        { name: "Qaza Manager", path: "/#qaza-calculator" },
-        { name: "Download App", path: "https://originaltawfiq.vercel.app" },
+        { name: "Tawfiq AI", path: "/#tawfiq-ai" },
+        { name: "Qur'an & Tafsir", path: "/#quran" },
+        { name: "Qaza Calculator", path: "/#qaza" },
+        { name: "Download APK", path: "/tawfiq.apk" },
       ],
     },
     {
-      title: "WORSHIP",
+      title: "EXPLORE",
       links: [
-        { name: "Qaza", path: "/#qaza" },
-        { name: "Qur'an", path: "/#quran" },
-      ],
-    },
-    {
-      title: "LEARN",
-      links: [
-        { name: "Tafsir", path: "/#quran-tafsir" },
-        { name: "Tajweed", path: "/#quran-tajweed" },
+        { name: "Home", path: "/" },
+        { name: "Pricing (100% Free)", path: "/#pricing" },
+        { name: "FAQ", path: "/#faq" },
       ],
     },
     {
@@ -32,11 +26,15 @@ export default function Footer({ showContact, setShowContact }) {
       links: [
         { name: "About", path: "/about" },
         { name: "Our Mission", path: "/mission" },
-        { name: "Pricing (100% Free)", path: "/#pricing" },
+        { name: "Contact", path: "/contact", onClick: () => setShowContact(true) },
+      ],
+    },
+    {
+      title: "LEGAL & CODE",
+      links: [
         { name: "Privacy Policy", path: "/privacy" },
         { name: "Terms of Service", path: "/terms" },
         { name: "GitHub", path: "https://github.com/shaikwasimjaffer/tawfiq-website" },
-        { name: "Contact", path: "/contact", onClick: () => setShowContact(true) },
       ],
     },
   ];

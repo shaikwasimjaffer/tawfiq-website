@@ -774,8 +774,13 @@ export default function Navbar({
                 transition={{ delay: 0.5, duration: 0.6 }}
                 className="mt-6 font-['Geist',sans-serif] text-[#16A34A] text-[15px] sm:text-[18px] max-w-2xl mx-auto leading-relaxed"
               >
-                Begin with one prayer. Leave with a lifetime of consistency.
-                Scan the QR code below to download the app for iOS and Android.
+                Begin with one prayer. Leave with a lifetime of consistency.{" "}
+                <span className="hidden sm:inline">
+                  Scan the QR code below to download the app for iOS and Android.
+                </span>
+                <span className="sm:hidden">
+                  Tap below to download the app for Android.
+                </span>
               </motion.p>
             </div>
 
@@ -784,7 +789,7 @@ export default function Navbar({
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.6, duration: 0.6 }}
-                className="relative bg-[#16A34A] p-10 sm:p-12 rounded-[2rem] sm:rounded-[2.5rem] shadow-xl mb-3 sm:mb-4 flex flex-col items-center justify-center overflow-hidden"
+                className="relative bg-[#16A34A] p-10 sm:p-12 rounded-[2rem] sm:rounded-[2.5rem] shadow-xl mb-3 sm:mb-4 hidden sm:flex flex-col items-center justify-center overflow-hidden"
               >
                 {/* Top Text */}
                 <div className="absolute top-0 left-0 w-full h-10 sm:h-12 flex items-center justify-center">
@@ -826,7 +831,7 @@ export default function Navbar({
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.65, duration: 0.5 }}
-                className="flex items-center justify-center gap-4 w-full max-w-[240px] my-3 sm:my-4"
+                className="hidden sm:flex items-center justify-center gap-4 w-full max-w-[240px] my-3 sm:my-4"
               >
                 <span className="flex-1 h-px bg-gradient-to-r from-transparent via-green-600/30 to-green-600/60" />
                 <span className="font-['Newsreader',serif] italic font-light text-xl sm:text-2xl text-green-900/80 select-none leading-none pt-0.5">
@@ -886,15 +891,6 @@ export default function Navbar({
                 <p className="font-['Geist',sans-serif] text-[10px] sm:text-xs tracking-[0.2em] uppercase text-green-600 font-semibold text-center">
                   Built with sincerity for every Muslim.
                 </p>
-                <div className="flex items-center gap-4 text-[10px] sm:text-xs tracking-widest uppercase text-green-600/70 font-medium">
-                  <span>Free Forever
-                    
-                  </span>
-                  <span className="w-1 h-1 rounded-full bg-green-300" />
-                  <span>No Ads</span>
-                  <span className="w-1 h-1 rounded-full bg-green-300" />
-                  <span>Privacy First</span>
-                </div>
               </div>
             </motion.div>
           </motion.div>

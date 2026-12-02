@@ -130,8 +130,8 @@ export default function Home() {
         <Suspense fallback={<div className="min-h-[400px] bg-[#F0FDF4]" />}>
           <TawfiqAI />
           <Quran />
-          <Qaza />
           <Pricing />
+          <Qaza />
           <SurahTaha />
           <Footer
             showContact={showContact}

@@ -1,6 +1,6 @@
 
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import { Check, X } from "lucide-react";
 import qrImage from "../../assets/qr code.png";
 import AndroidIcon from "@/components/AndroidIcon";
@@ -18,6 +18,8 @@ const featuresList = [
 
 export default function Pricing() {
   const [showScanner, setShowScanner] = useState(false);
+  const sukoonListRef = useRef(null);
+  const isSukoonInView = useInView(sukoonListRef, { once: true, amount: 0.35 });
 
   // Prevent background scrolling when the modal is open
   useEffect(() => {
@@ -88,30 +90,64 @@ export default function Pricing() {
                 </h4>
 
                 {/* Feature Checklist */}
-                <ul className="space-y-4 sm:space-y-4.5" role="list">
-                  {featuresList.map((feature, idx) => (
-                    <li
-                      key={idx}
-                      className={`flex items-start gap-3 sm:gap-3.5 text-sm sm:text-[14.5px] font-['Geist',sans-serif] font-light leading-relaxed ${
-                        feature.inSukoon ? "text-neutral-800" : "text-neutral-400"
-                      }`}
-                    >
-                      {feature.inSukoon ? (
-                        <Check
-                          className="w-4 h-4 text-neutral-900 shrink-0 mt-0.5"
-                          strokeWidth={2.2}
-                          aria-hidden="true"
-                        />
-                      ) : (
-                        <X
-                          className="w-4 h-4 text-neutral-400 shrink-0 mt-0.5"
-                          strokeWidth={2}
-                          aria-hidden="true"
-                        />
-                      )}
-                      <span>{feature.text}</span>
-                    </li>
-                  ))}
+                <ul ref={sukoonListRef} className="space-y-4 sm:space-y-4.5" role="list">
+                  {featuresList.map((feature, idx) => {
+                    const animDelay = 0.8 + idx * 0.22;
+
+                    if (feature.inSukoon) {
+                      return (
+                        <li
+                          key={idx}
+                          className="flex items-start gap-3 sm:gap-3.5 text-sm sm:text-[14.5px] font-['Geist',sans-serif] font-light leading-relaxed text-neutral-800"
+                        >
+                          <Check
+                            className="w-4 h-4 text-neutral-900 shrink-0 mt-0.5"
+                            strokeWidth={2.2}
+                            aria-hidden="true"
+                          />
+                          <span>{feature.text}</span>
+                        </li>
+                      );
+                    }
+
+                    return (
+                      <motion.li
+                        key={idx}
+                        initial={{ color: "#262626" }}
+                        animate={{ color: isSukoonInView ? "#a3a3a3" : "#262626" }}
+                        transition={{ duration: 0.9, delay: animDelay, ease: "easeOut" }}
+                        className="flex items-start gap-3 sm:gap-3.5 text-sm sm:text-[14.5px] font-['Geist',sans-serif] font-light leading-relaxed"
+                      >
+                        <span className="relative w-4 h-4 shrink-0 mt-0.5" aria-hidden="true">
+                          <motion.span
+                            initial={{ opacity: 1, scale: 1 }}
+                            animate={
+                              isSukoonInView
+                                ? { opacity: 0, scale: 0.4 }
+                                : { opacity: 1, scale: 1 }
+                            }
+                            transition={{ duration: 0.55, delay: animDelay, ease: "easeIn" }}
+                            className="absolute inset-0 flex items-center justify-center"
+                          >
+                            <Check className="w-4 h-4 text-neutral-900" strokeWidth={2.2} />
+                          </motion.span>
+                          <motion.span
+                            initial={{ opacity: 0, scale: 0.4, rotate: -45 }}
+                            animate={
+                              isSukoonInView
+                                ? { opacity: 1, scale: 1, rotate: 0 }
+                                : { opacity: 0, scale: 0.4, rotate: -45 }
+                            }
+                            transition={{ duration: 0.6, delay: animDelay + 0.3, ease: "easeOut" }}
+                            className="absolute inset-0 flex items-center justify-center"
+                          >
+                            <X className="w-4 h-4 text-neutral-400" strokeWidth={2} />
+                          </motion.span>
+                        </span>
+                        <span>{feature.text}</span>
+                      </motion.li>
+                    );
+                  })}
                 </ul>
               </motion.div>
             </div>
@@ -364,8 +400,13 @@ export default function Pricing() {
                 transition={{ delay: 0.5, duration: 0.6 }}
                 className="mt-6 font-['Geist',sans-serif] text-[#16A34A] text-[15px] sm:text-[18px] max-w-2xl mx-auto leading-relaxed"
               >
-                Begin with one prayer. Leave with a lifetime of consistency.
-                Scan the QR code below to download the app for iOS and Android.
+                Begin with one prayer. Leave with a lifetime of consistency.{" "}
+                <span className="hidden sm:inline">
+                  Scan the QR code below to download the app for iOS and Android.
+                </span>
+                <span className="sm:hidden">
+                  Tap below to download the app for Android.
+                </span>
               </motion.p>
             </div>
 
@@ -374,7 +415,7 @@ export default function Pricing() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.6, duration: 0.6 }}
-                className="relative bg-[#16A34A] p-10 sm:p-12 rounded-[2rem] sm:rounded-[2.5rem] shadow-xl mb-3 sm:mb-4 flex flex-col items-center justify-center overflow-hidden"
+                className="relative bg-[#16A34A] p-10 sm:p-12 rounded-[2rem] sm:rounded-[2.5rem] shadow-xl mb-3 sm:mb-4 hidden sm:flex flex-col items-center justify-center overflow-hidden"
               >
                 {/* Top Text */}
                 <div className="absolute top-0 left-0 w-full h-10 sm:h-12 flex items-center justify-center">
@@ -416,7 +457,7 @@ export default function Pricing() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.65, duration: 0.5 }}
-                className="flex items-center justify-center gap-4 w-full max-w-[240px] my-3 sm:my-4"
+                className="hidden sm:flex items-center justify-center gap-4 w-full max-w-[240px] my-3 sm:my-4"
               >
                 <span className="flex-1 h-px bg-gradient-to-r from-transparent via-green-600/30 to-green-600/60" />
                 <span className="font-['Newsreader',serif] italic font-light text-xl sm:text-2xl text-green-900/80 select-none leading-none pt-0.5">
@@ -468,13 +509,6 @@ export default function Pricing() {
                 <p className="font-['Geist',sans-serif] text-[10px] sm:text-xs tracking-[0.2em] uppercase text-green-600 font-semibold text-center">
                   Built with sincerity for every Muslim.
                 </p>
-                <div className="flex items-center gap-4 text-[10px] sm:text-xs tracking-widest uppercase text-green-600/70 font-medium">
-                  <span>Free Forever</span>
-                  <span className="w-1 h-1 rounded-full bg-green-300" />
-                  <span>No Ads</span>
-                  <span className="w-1 h-1 rounded-full bg-green-300" />
-                  <span>Privacy First</span>
-                </div>
               </div>
             </motion.div>
           </motion.div>
