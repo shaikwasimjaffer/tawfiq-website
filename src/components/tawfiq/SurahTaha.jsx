@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
+import { getPrioritizedVerses } from "@/lib/versePersonalization";
 
 // ==========================================
 // DATA: VERSES
@@ -731,6 +732,24 @@ const verses = [
     reference: "Al-Insan · 76:24",
     arabic: "فَاصْبِرْ لِحُكْمِ رَبِّكَ",
     english: "“So be patient for the decision of your Lord.”",
+  },
+  {
+    id: 124,
+    reference: "Al-Jumu'ah · 62:9",
+    arabic: "فَاسْعَوْا إِلَىٰ ذِكْرِ اللَّهِ",
+    english: "“Proceed to the remembrance of Allah.”",
+  },
+  {
+    id: 125,
+    reference: "Al-Isra · 17:78",
+    arabic: "إِنَّ قُرْآنَ الْفَجْرِ كَانَ مَشْهُودًا",
+    english: "“Indeed, the recitation of dawn is ever witnessed.”",
+  },
+  {
+    id: 126,
+    reference: "Al-Muzzammil · 73:20",
+    arabic: "فَاقْرَءُوا مَا تَيَسَّرَ مِنَ الْقُرْآنِ",
+    english: "“So recite what is easy [for you] of the Qur'an.”",
   }
 ];
 
@@ -906,8 +925,22 @@ function FAQSection() {
 // COMPONENT: BREATHING VERSES SECTION (MARQUEE)
 // ==========================================
 function BreathingVersesSection() {
+  const [prefTick, setPrefTick] = useState(0);
+
+  useEffect(() => {
+    const onUpdate = () => setPrefTick((t) => t + 1);
+    window.addEventListener("tawfiq:preferences-updated", onUpdate);
+    return () => window.removeEventListener("tawfiq:preferences-updated", onUpdate);
+  }, []);
+
+  const { orderedVerses } = useMemo(
+    () => getPrioritizedVerses(verses),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [prefTick]
+  );
+
   // Duplicate verses to create a seamless infinite loop
-  const duplicatedVerses = [...verses, ...verses];
+  const duplicatedVerses = [...orderedVerses, ...orderedVerses];
 
   return (
     <section className="relative bg-[#F0FDF4] py-20 overflow-hidden flex items-center">
@@ -930,31 +963,33 @@ function BreathingVersesSection() {
         `}
       </style>
 
-      <div className="marquee-content cursor-pointer">
-        {duplicatedVerses.map((verse, index) => (
-          <div
-            key={index}
-            className="flex flex-col items-center justify-center text-center px-12 md:px-24 w-[90vw] md:w-[800px]"
-          >
-            {/* Eyebrow Label */}
-            <p className="text-[11px] font-['Geist',sans-serif] tracking-[0.25em] uppercase text-green-800 font-semibold mb-8 md:mb-12 font-semibold">
-              {verse.reference}
-            </p>
-
-            {/* Arabic Text */}
-            <p
-              className="font-arabic text-[clamp(2rem,4vw,3.5rem)] leading-[1.9] text-green-950"
-              dir="rtl"
+      <div className="w-full flex items-center">
+        <div className="marquee-content cursor-pointer">
+          {duplicatedVerses.map((verse, index) => (
+            <div
+              key={index}
+              className="flex flex-col items-center justify-center text-center px-12 md:px-24 w-[90vw] md:w-[800px]"
             >
-              {verse.arabic}
-            </p>
+              {/* Eyebrow Label */}
+              <p className="text-[11px] font-['Geist',sans-serif] tracking-[0.25em] uppercase text-green-800 font-semibold mb-8 md:mb-12 font-semibold">
+                {verse.reference}
+              </p>
 
-            {/* English Translation */}
-            <p className="font-['Newsreader',serif] text-lg md:text-xl italic font-light text-green-700 leading-relaxed mt-4 md:mt-6">
-              {verse.english}
-            </p>
-          </div>
-        ))}
+              {/* Arabic Text */}
+              <p
+                className="font-arabic text-[clamp(2rem,4vw,3.5rem)] leading-[1.9] text-green-950"
+                dir="rtl"
+              >
+                {verse.arabic}
+              </p>
+
+              {/* English Translation */}
+              <p className="font-['Newsreader',serif] text-lg md:text-xl italic font-light text-green-700 leading-relaxed mt-4 md:mt-6">
+                {verse.english}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

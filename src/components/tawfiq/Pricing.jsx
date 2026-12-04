@@ -18,8 +18,38 @@ const featuresList = [
 
 export default function Pricing() {
   const [showScanner, setShowScanner] = useState(false);
+  const [tawfiqPrice, setTawfiqPrice] = useState(149);
   const sukoonListRef = useRef(null);
+  const tawfiqPriceRef = useRef(null);
   const isSukoonInView = useInView(sukoonListRef, { once: true, amount: 0.35 });
+  const isTawfiqInView = useInView(tawfiqPriceRef, { once: true, amount: 0.4 });
+
+  useEffect(() => {
+    if (!isTawfiqInView) return;
+    let rafId;
+    const duration = 1800;
+    const startDelay = 550;
+
+    const timeoutId = setTimeout(() => {
+      const startTime = performance.now();
+      const step = (now) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(149 * (1 - eased));
+        setTawfiqPrice(current);
+        if (progress < 1) {
+          rafId = requestAnimationFrame(step);
+        }
+      };
+      rafId = requestAnimationFrame(step);
+    }, startDelay);
+
+    return () => {
+      clearTimeout(timeoutId);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [isTawfiqInView]);
 
   // Prevent background scrolling when the modal is open
   useEffect(() => {
@@ -78,11 +108,6 @@ export default function Pricing() {
                     </span>
                   </div>
                 </div>
-
-                {/* Subtitle / Description */}
-                <p className="text-sm sm:text-[14.5px] font-['Geist',sans-serif] text-neutral-600 font-light leading-relaxed mt-1 mb-8">
-                  Build consistency in Salah, manage Qaza prayers, and deepen your Islamic learning with Tawfiq.
-                </p>
 
                 {/* Included Features Header */}
                 <h4 className="text-xs font-['Geist',sans-serif] font-medium tracking-wider uppercase text-neutral-400 mb-4 sm:mb-5">
@@ -168,24 +193,19 @@ export default function Pricing() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="relative bg-[#064E3B] text-white rounded-2xl sm:rounded-[1.75rem] p-7 sm:p-9 pt-9 sm:pt-11 pb-9 sm:pb-11 ring-[2.5px] ring-green-950 shadow-lg shadow-green-950/10 flex flex-col text-left h-full"
+                className="relative bg-[#064E3B] text-white rounded-2xl sm:rounded-[1.75rem] p-7 sm:p-9 pt-9 sm:pt-11 pb-9 sm:pb-11 shadow-lg shadow-green-950/10 flex flex-col text-left h-full"
               >
-                {/* Prominent Price Row: ₹0 / month */}
-                <div className="mt-1 mb-2.5">
+                {/* Prominent Price Row: ₹149 -> ₹0 / month */}
+                <div ref={tawfiqPriceRef} className="mt-1 mb-2.5">
                   <div className="flex items-baseline gap-2">
-                    <span className="font-['Geist',sans-serif] font-bold text-5xl sm:text-6xl text-white tracking-tight leading-none">
-                      ₹0
+                    <span className="font-['Geist',sans-serif] font-bold text-5xl sm:text-6xl text-white tracking-tight leading-none tabular-nums">
+                      ₹{tawfiqPrice}
                     </span>
                     <span className="text-emerald-200/80 text-sm sm:text-base font-['Geist',sans-serif] font-normal">
                       / month
                     </span>
                   </div>
                 </div>
-
-                {/* Subtitle / Description */}
-                <p className="text-sm sm:text-[14.5px] font-['Geist',sans-serif] text-emerald-100/85 font-light leading-relaxed mt-1 mb-8">
-                  Build consistency in Salah, manage Qaza prayers, and deepen your Islamic learning with Tawfiq.
-                </p>
 
                 {/* Included Features Header */}
                 <h4 className="text-xs font-['Geist',sans-serif] font-medium tracking-wider uppercase text-emerald-300 mb-4 sm:mb-5">

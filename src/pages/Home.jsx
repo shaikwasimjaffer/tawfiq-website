@@ -1,6 +1,8 @@
-import React, { useState, lazy, Suspense } from "react";
+import React, { useState, useEffect, lazy, Suspense } from "react";
 import Navbar from "@/components/tawfiq/Navbar";
 import Hero from "@/components/tawfiq/Hero";
+import CookieConsent from "@/components/tawfiq/CookieConsent";
+import { recordSectionSignal } from "@/lib/versePersonalization";
 
 const TawfiqAI = lazy(() => import("@/components/tawfiq/TawfiqAI"));
 const Quran = lazy(() => import("@/components/tawfiq/Quran"));
@@ -55,6 +57,45 @@ export default function Home() {
   });
   const [formStatus, setFormStatus] = useState("idle");
   const [shaking, setShaking] = useState(false);
+
+  // Track section engagement when cookies are accepted
+  useEffect(() => {
+    const trackedIds = ["tawfiq-ai", "quran", "qaza"];
+    const observed = new Set();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.target.id) {
+            recordSectionSignal(entry.target.id);
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    const attach = () => {
+      trackedIds.forEach((id) => {
+        if (observed.has(id)) return;
+        const el = document.getElementById(id);
+        if (el) {
+          observer.observe(el);
+          observed.add(id);
+        }
+      });
+    };
+
+    attach();
+    const interval = setInterval(() => {
+      attach();
+      if (observed.size === trackedIds.length) clearInterval(interval);
+    }, 800);
+
+    return () => {
+      clearInterval(interval);
+      observer.disconnect();
+    };
+  }, []);
 
   const handleContactSubmit = async (e) => {
     e.preventDefault();
@@ -369,6 +410,8 @@ export default function Home() {
           </div>
         )}
       </AnimatePresence>
+
+      <CookieConsent />
     </div>
   );
 }
